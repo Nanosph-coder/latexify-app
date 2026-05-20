@@ -11,15 +11,20 @@ try:
 except Exception as e:
     print("Warning: Could not initialize Gemini Client. Did you set GEMINI_API_KEY?")
 
-# 1. THE V2 FRONTEND
-# Using a raw string (r""") here stops Python from misinterpreting JavaScript regexes as escape sequences!
+# 1. THE V2 FRONTEND (SEO Optimized & Production Ready)
 HTML_PAGE = r"""
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LaTeXify V2 | Pro Converter</title>
+    
+    <title>Free Image & PDF to LaTeX Converter | LaTeXify</title>
+    <meta name="title" content="Free Image & PDF to LaTeX Converter | LaTeXify">
+    <meta name="description" content="Instantly convert complex math equations, multi-page PDF documents, and images into clean, compilable LaTeX code for free using AI.">
+    <meta name="keywords" content="image to latex, pdf to latex, mathpix free alternative, convert math to code, latex equation generator, extract tikz from pdf, chemistry equation to latex, overleaf converter">
+    <meta name="author" content="LaTeXify">
+
     <style>
         :root { --primary: #4F46E5; --primary-hover: #4338CA; --bg: #F3F4F6; --text: #1F2937; --card: #FFFFFF; }
         body { font-family: 'Inter', system-ui, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 2rem; display: flex; flex-direction: column; min-height: 100vh;}
@@ -27,7 +32,6 @@ HTML_PAGE = r"""
         .header { text-align: center; margin-bottom: 2rem; }
         h1 { margin-top: 0; font-size: 2.5rem; color: #111827; letter-spacing: -0.025em; }
         
-        /* Dual-Pane Layout */
         .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1400px; margin: 0 auto; width: 100%;}
         @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
         
@@ -37,7 +41,6 @@ HTML_PAGE = r"""
         .upload-area { border: 2px dashed #D1D5DB; border-radius: 8px; padding: 2rem; text-align: center; background-color: #F9FAFB; transition: all 0.2s; cursor: pointer;}
         .upload-area:hover { border-color: var(--primary); background-color: #EEF2FF; }
         
-        /* Preview styling */
         #previewContainer { margin-top: 1rem; flex-grow: 1; display: none; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; background: #F9FAFB; }
         #previewFrame { width: 100%; height: 500px; border: none; object-fit: contain; }
         
@@ -54,15 +57,13 @@ HTML_PAGE = r"""
         
         textarea { width: 100%; box-sizing: border-box; flex-grow: 1; height: 500px; font-family: 'Fira Code', monospace; font-size: 0.9rem; background: #1E293B; color: #E2E8F0; padding: 1rem; border-radius: 8px; border: none; resize: none; line-height: 1.5; }
         
-        /* Info Section Styling */
-        .info-section { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1400px; margin: 3rem auto 0; width: 100%; }
-        @media (max-width: 900px) { .info-section { grid-template-columns: 1fr; } }
-        .info-card { background: var(--card); padding: 1.5rem 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid #E5E7EB;}
-        .info-card h3 { margin-top: 0; color: #111827; display: flex; align-items: center; gap: 0.5rem;}
-        .info-card ul, .info-card ol { color: #4B5563; padding-left: 1.5rem; line-height: 1.6;}
+        .info-section { display: block; max-width: 1000px; margin: 3rem auto 0; width: 100%; }
+        .info-card { background: var(--card); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid #E5E7EB; margin-bottom: 2rem;}
+        .info-card h2 { margin-top: 0; color: #111827; }
+        .info-card h3 { margin-top: 1.5rem; color: #374151; font-size: 1.1rem;}
+        .info-card p { color: #4B5563; line-height: 1.6;}
         .info-card code { background: #F3F4F6; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.85em; color: #DC2626;}
         
-        /* Footer Styling */
         footer { margin-top: auto; padding: 2rem 0 1rem; text-align: center; color: #6B7280; font-size: 0.9rem;}
         .social-links { margin-bottom: 0.5rem; }
         .social-links a { color: var(--primary); text-decoration: none; margin: 0 0.5rem; font-weight: 600;}
@@ -71,12 +72,11 @@ HTML_PAGE = r"""
 </head>
 <body>
     <div class="header">
-        <h1>LaTeXify V2</h1>
-        <p>Professional Document to LaTeX Engine</p>
+        <h1>LaTeXify</h1>
+        <p>Free Image & PDF to LaTeX Converter</p>
     </div>
 
     <div class="workspace">
-        <!-- LEFT PANE: Input -->
         <div class="panel">
             <h2 class="panel-title">1. Source Document</h2>
             <div class="upload-area" onclick="document.getElementById('fileInput').click()">
@@ -94,7 +94,6 @@ HTML_PAGE = r"""
             <div id="status" class="status-area"></div>
         </div>
 
-        <!-- RIGHT PANE: Output -->
         <div class="panel">
             <h2 class="panel-title">2. Generated Code</h2>
             <textarea id="outputBox" placeholder="Your compiled LaTeX code will appear here..." readonly></textarea>
@@ -106,34 +105,28 @@ HTML_PAGE = r"""
         </div>
     </div>
 
-    <!-- Instructions and Dev Info -->
     <div class="info-section">
         <div class="info-card">
-            <h3>📖 How to Use</h3>
-            <ol>
-                <li>Click the upload area to select a <strong>PDF or Image</strong> containing math, tables, text, or diagrams.</li>
-                <li>Verify your document in the preview pane.</li>
-                <li>Click <strong>Convert to LaTeX</strong> and wait a few seconds for the AI to process the layout.</li>
-                <li>Copy the generated code or download it as a <code>.tex</code> file to compile in Overleaf or your local editor!</li>
-            </ol>
-        </div>
-        <div class="info-card">
-            <h3>💻 Developer Notes</h3>
-            <ul>
-                <li><strong>Backend:</strong> Powered by FastAPI & Python.</li>
-                <li><strong>AI Engine:</strong> Uses <code>gemini-2.5-flash</code> for an optimal balance of speed and rate-limit friendliness.</li>
-                <li><strong>Packages Supported:</strong> Built-in instructions for TikZ (diagrams), mhchem (chemistry), and tcolorbox (UI boxes).</li>
-                <li><strong>Local Setup:</strong> Ensure <code>GEMINI_API_KEY</code> is set, then run: <code>uvicorn main:app --reload</code></li>
-            </ul>
+            <h2>Frequently Asked Questions</h2>
+            
+            <h3>Is this a free alternative to Mathpix?</h3>
+            <p>Yes. LaTeXify was built to be a completely free, highly accurate alternative for students and researchers. It uses advanced Vision AI to extract text, math, and diagrams.</p>
+
+            <h3>How do I convert a PDF to LaTeX?</h3>
+            <p>Simply click the upload zone above and select your multi-page PDF. The AI will read the document, maintain your page margins, extract the text, and generate a fully compilable <code>.tex</code> file ready to be pasted into Overleaf.</p>
+
+            <h3>Can it handle Chemistry equations and TikZ diagrams?</h3>
+            <p>Absolutely. Unlike standard OCR tools, LaTeXify is configured to automatically write native <code>mhchem</code> code for chemical equations and natively recreate flowcharts and geometry using the <code>tikz</code> and <code>pgfplots</code> packages.</p>
+            
+            <h3>How accurate is the math extraction?</h3>
+            <p>LaTeXify uses the Gemini 2.5 architecture, making it state-of-the-art at recognizing complex matrices, integrals, fractions, and algorithmic pseudocode (using <code>algorithm2e</code>).</p>
         </div>
     </div>
 
-    <!-- Footer -->
     <footer>
         <div class="social-links">
-            <!-- Replace these links with your actual URLs -->
-            <a href="https://github.com/your-username" target="_blank">GitHub</a> | 
-            <a href="https://linkedin.com/in/your-profile" target="_blank">LinkedIn</a>
+            <a href="#" target="https://github.com/Nanosph-coder">GitHub</a> | 
+            <a href="#" target="https://www.linkedin.com/in/nayan-rawal-072366386/">LinkedIn</a>
         </div>
         <p>&copy; 2026 Built with FastAPI & Gemini AI</p>
     </footer>
@@ -141,12 +134,11 @@ HTML_PAGE = r"""
     <script>
         let currentFileName = "document";
 
-        // Show a preview of the file as soon as it's selected
         function handleFileSelect(event) {
             const file = event.target.files[0];
             if (!file) return;
             
-            currentFileName = file.name.replace(/\.[^/.]+$/, ""); // Strip extension
+            currentFileName = file.name.replace(/\.[^/.]+$/, ""); 
             
             const previewUrl = URL.createObjectURL(file);
             const frame = document.getElementById('previewFrame');
@@ -187,7 +179,7 @@ HTML_PAGE = r"""
                 status.className = "status-area";
                 status.style.color = "green";
             } catch (error) {
-                status.textContent = "Error occurred.";
+                status.textContent = "Error occurred. Check console or API limits.";
                 status.style.color = "red";
             } finally {
                 btn.disabled = false;
@@ -230,7 +222,7 @@ HTML_PAGE = r"""
 async def serve_frontend():
     return HTML_PAGE
 
-# 2. THE V2 BACKEND (Enhanced Prompt for Chem & CS)
+# 2. THE BACKEND (Using Gemini 2.5 Flash for Speed & Rate Limits)
 @app.post("/convert", response_class=PlainTextResponse)
 async def convert_file_to_latex(file: UploadFile = File(...)):
     if not (file.content_type.startswith("image/") or file.content_type == "application/pdf"):
